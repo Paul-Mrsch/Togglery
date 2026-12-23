@@ -9,15 +9,18 @@ struct SettingsView: View {
             Tab(L("General"), systemImage: "gearshape") { GeneralSettings() }
             Tab(L("Switches"), systemImage: "switch.2") { SwitchSettings() }
             Tab(L("Shortcuts"), systemImage: "keyboard") { ShortcutSettings() }
+            Tab(L("Permissions"), systemImage: "hand.raised") { PermissionSettings() }
             Tab(L("About"), systemImage: "info.circle") { AboutView() }
         }
-        .frame(width: 480, height: 440)
+        .frame(width: 500, height: 440)
     }
 }
 
 struct GeneralSettings: View {
     @Environment(SwitchStore.self) private var store
     @State private var launchAtLogin = LaunchAtLogin()
+
+    private var darkMode: DarkModeSwitch? { store.items.lazy.compactMap { $0 as? DarkModeSwitch }.first }
 
     var body: some View {
         @Bindable var store = store
@@ -36,8 +39,52 @@ struct GeneralSettings: View {
                 }
                 .pickerStyle(.segmented)
             }
+            if let darkMode { DarkModeSettings(item: darkMode) }
         }
         .formStyle(.grouped)
+    }
+}
+
+/// The times used by Dark Mode's "At set times" option.
+private struct DarkModeSettings: View {
+    @Environment(SwitchStore.self) private var store
+    let item: DarkModeSwitch
+
+    /// Read from the store, which knows when macOS's own setting changes.
+    private var mode: DarkModeSwitch.Mode {
+        store.state(item.id).options.first(where: \.isSelected).flatMap { .init(rawValue: $0.id) } ?? item.mode
+    }
+
+    var body: some View {
+        Section {
+            Picker(L("Dark Mode"), selection: Binding(
+                get: { mode },
+                set: { mode in Task { await store.select(mode.rawValue, for: item.id) } }
+            )) {
+                Text(L("Change manually")).tag(DarkModeSwitch.Mode.manual)
+                Text(L("From sunset to sunrise")).tag(DarkModeSwitch.Mode.sun)
+                Text(L("At set times")).tag(DarkModeSwitch.Mode.custom)
+            }
+            if mode == .custom {
+                LabeledContent(L("Dark Mode from")) {
+                    HStack {
+                        DatePicker("", selection: time(\.start), displayedComponents: .hourAndMinute).labelsHidden()
+                        Text(L("to"))
+                        DatePicker("", selection: time(\.end), displayedComponents: .hourAndMinute).labelsHidden()
+                    }
+                }
+            }
+        }
+    }
+
+    private func time(_ minute: WritableKeyPath<DailySchedule, Int>) -> Binding<Date> {
+        Binding {
+            let value = item.schedule[keyPath: minute]
+            return Calendar.current.date(bySettingHour: value / 60, minute: value % 60, second: 0, of: Date()) ?? Date()
+        } set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            item.schedule[keyPath: minute] = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        }
     }
 }
 

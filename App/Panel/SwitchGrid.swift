@@ -21,37 +21,47 @@ private struct SwitchTile: View {
     private var state: SwitchState { store.state(item.id) }
 
     var body: some View {
-        Button {
-            Task { await store.activate(item.id) }
-        } label: {
-            VStack(spacing: 5) {
-                SwitchIcon(symbol: item.symbol, isOn: state.isOn, size: 34)
-                // Two lines are always reserved, so that every tile has the same height.
-                Text(item.title)
-                    .font(.caption)
-                    .lineLimit(2, reservesSpace: true)
-                    .multilineTextAlignment(.center)
+        tile
+            .buttonStyle(.plain)
+            .onHover { isHovered = $0 }
+            .overlay(alignment: .topTrailing) {
+                if !state.options.isEmpty, item.kind != .picker {
+                    OptionsMenu(item: item, options: state.options).padding(4)
+                }
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
-            .padding(.horizontal, 2)
-            .background(.quaternary.opacity(isHovered ? 0.9 : 0.45), in: .rect(cornerRadius: 12))
-            .contentShape(.rect)
+            .disabled(!state.isAvailable || store.busy.contains(item.id))
+            .opacity(state.isAvailable ? 1 : 0.5)
+            .help([item.title, state.visibleDetail].compactMap(\.self).joined(separator: "\n"))
+            .accessibilityValue(state.visibleDetail ?? "")
+            .accessibilityAddTraits(state.isOn ? .isSelected : [])
+    }
+
+    @ViewBuilder private var tile: some View {
+        if item.kind == .picker {
+            Menu { OptionButtons(item: item, options: state.options) } label: { label }
+                .menuStyle(.button)
+                .menuIndicator(.hidden)
+        } else {
+            Button { Task { await store.activate(item.id) } } label: { label }
+                .contextMenu {
+                    if !state.options.isEmpty { OptionButtons(item: item, options: state.options) }
+                }
         }
-        .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
-        .contextMenu {
-            if !state.options.isEmpty { OptionButtons(item: item, options: state.options) }
+    }
+
+    private var label: some View {
+        VStack(spacing: 5) {
+            SwitchIcon(symbol: item.symbol, isOn: state.isOn, size: 34)
+            // Two lines are always reserved, so that every tile has the same height.
+            Text(item.title)
+                .font(.caption)
+                .lineLimit(2, reservesSpace: true)
+                .multilineTextAlignment(.center)
         }
-        .overlay(alignment: .topTrailing) {
-            if !state.options.isEmpty {
-                OptionsMenu(item: item, options: state.options).padding(4)
-            }
-        }
-        .disabled(!state.isAvailable || store.busy.contains(item.id))
-        .opacity(state.isAvailable ? 1 : 0.5)
-        .help([item.title, state.visibleDetail].compactMap(\.self).joined(separator: "\n"))
-        .accessibilityValue(state.visibleDetail ?? "")
-        .accessibilityAddTraits(state.isOn ? .isSelected : [])
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 2)
+        .background(.quaternary.opacity(isHovered ? 0.9 : 0.45), in: .rect(cornerRadius: 12))
+        .contentShape(.rect)
     }
 }

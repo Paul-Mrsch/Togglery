@@ -11,6 +11,8 @@ public enum SwitchKind: Sendable {
     case toggle
     /// Runs once.
     case action
+    /// Only offers a choice between its options.
+    case picker
 }
 
 public enum SwitchAvailability: Equatable, Sendable {
@@ -24,11 +26,14 @@ public struct SwitchOption: Identifiable, Equatable, Sendable {
     public let id: String
     public let title: String
     public let isSelected: Bool
+    /// Options with the same section are shown together, under its name.
+    public let section: String?
 
-    public init(id: String, title: String, isSelected: Bool = false) {
+    public init(id: String, title: String, isSelected: Bool = false, section: String? = nil) {
         self.id = id
         self.title = title
         self.isSelected = isSelected
+        self.section = section
     }
 }
 

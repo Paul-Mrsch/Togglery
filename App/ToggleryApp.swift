@@ -31,5 +31,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         GlobalShortcuts.register(store: store)
         controlCenter?.start()
+        WelcomeWindow.showOnce(store: store)
     }
 }

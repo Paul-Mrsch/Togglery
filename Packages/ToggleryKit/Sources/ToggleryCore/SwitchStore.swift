@@ -84,7 +84,7 @@ public final class SwitchStore {
 
     /// Flips a toggle or runs an action. Without `confirmed`, a switch that needs it only becomes pending.
     public func activate(_ id: SwitchID, confirmed: Bool = false) async {
-        guard let item = item(id) else { return }
+        guard let item = item(id), item.kind != .picker else { return }
         if needsConfirmation(id), !confirmed {
             pendingConfirmation = id
             return

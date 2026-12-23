@@ -6,11 +6,11 @@ Every switch of your Mac in the menu bar: hide the desktop icons, keep the Mac a
 
 ## Switches
 
-Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · Keep awake · Screen saver · Display off · Microphone · Music · Eject disks · Clipboard · Trash · Xcode cache · Low Power Mode
+Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · Dark Mode · Night Shift · True Tone · Resolution · Keep awake · Screen saver · Display off · Lock screen · Clean screen · Lock keyboard · Do Not Disturb · Headphones · Microphone · Music · Eject disks · Clipboard · Trash · Xcode cache · Low Power Mode
 
 As a list or a grid, in the order you choose, each with an optional keyboard shortcut. In English and French.
 
-**Planned:** Dark Mode, Night Shift, True Tone, screen lock, resolution, headphones, keyboard lock, screen cleaning, Do Not Disturb, energy modes, audio devices and volume, Control Center, Home Assistant.
+**Planned:** energy modes, staying awake with the lid closed, audio devices and volume, Control Center, Home Assistant.
 
 ## Build
 
@@ -31,7 +31,7 @@ Unit tests: `swift test --package-path Packages/ToggleryKit`
 | `App` | Menu bar panel, settings, keyboard shortcuts |
 | `Controls` | Control Center extension, sandboxed: it only passes requests to the app |
 | `Helper` | Administrator helper with a fixed list of commands. It only answers to the app, checked by its signature |
-| `Packages/ToggleryKit` | Switch model (`ToggleryCore`) and one file per switch (`Switches`) |
+| `Packages/ToggleryKit` | Switch model (`ToggleryCore`), one file per switch (`Switches`), undocumented macOS features (`SystemBridge`) |
 
 To add a switch, implement `SwitchItem`, add it to `Catalog`, and add its texts to both `Localizable.strings`.
 

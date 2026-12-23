@@ -64,4 +64,11 @@ struct SwitchTests {
         await #expect(throws: Shell.Failure.self) { try await Shell.run("/bin/sleep", ["20"], timeout: 0.3) }
         #expect(Date().timeIntervalSince(start) < 5)
     }
+
+    /// Without an answer, the screen must go back to a readable resolution.
+    @Test func unansweredPromptMeansRevert() async {
+        let start = Date()
+        #expect(await KeepChangePrompt.ask("Test", seconds: 1) == false)
+        #expect(Date().timeIntervalSince(start) < 5)
+    }
 }

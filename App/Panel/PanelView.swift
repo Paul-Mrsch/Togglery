@@ -5,6 +5,10 @@ import ToggleryCore
 struct PanelView: View {
     @Environment(SwitchStore.self) private var store
     @Environment(\.openSettings) private var openSettings
+    @State private var contentHeight: CGFloat = 0
+
+    /// Leaves room for the footer and for a question or an error.
+    private var maxHeight: CGFloat { max(200, (NSScreen.main?.visibleFrame.height ?? 800) - 180) }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -14,10 +18,18 @@ struct PanelView: View {
                     .multilineTextAlignment(.center)
                     .padding(24)
             } else {
-                switch store.layout {
-                case .list: SwitchList()
-                case .grid: SwitchGrid()
+                // As tall as its content, but never taller than the screen.
+                ScrollView {
+                    Group {
+                        switch store.layout {
+                        case .list: SwitchList()
+                        case .grid: SwitchGrid()
+                        }
+                    }
+                    .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
                 }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: min(contentHeight, maxHeight))
             }
             if let id = store.pendingConfirmation, let item = store.item(id), let question = item.confirmation {
                 Banner(symbol: item.symbol, text: question) {

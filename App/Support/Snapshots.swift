@@ -33,6 +33,8 @@ enum Snapshots {
             await render(GeneralSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-general.png"))
             await render(SwitchSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-switches.png"))
             await render(ShortcutSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-shortcuts.png"))
+            await render(PermissionSettings().frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-permissions.png"))
+            await render(WelcomeView {}.environment(store), dark: false, to: folder.appending(path: "welcome.png"))
             NSApp.terminate(nil)
         }
         return true

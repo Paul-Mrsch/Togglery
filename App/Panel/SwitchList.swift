@@ -30,7 +30,7 @@ private struct SwitchRow: View {
                 }
             }
             Spacer(minLength: 4)
-            if !state.options.isEmpty { OptionsMenu(item: item, options: state.options) }
+            if !state.options.isEmpty, item.kind != .picker { OptionsMenu(item: item, options: state.options) }
             control
         }
         .padding(.horizontal, 6)
@@ -55,6 +55,16 @@ private struct SwitchRow: View {
             }
             .accessibilityLabel("\(L("Run")) – \(item.title)")
             .controlSize(.small)
+        case .picker:
+            Menu {
+                OptionButtons(item: item, options: state.options)
+            } label: {
+                Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+            }
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .controlSize(.small)
+            .accessibilityLabel("\(L("Options")) – \(item.title)")
         }
     }
 
@@ -99,7 +109,23 @@ struct OptionButtons: View {
     let item: any SwitchItem
     let options: [SwitchOption]
 
+    private var sections: [String?] {
+        options.reduce(into: []) { sections, option in
+            if !sections.contains(option.section) { sections.append(option.section) }
+        }
+    }
+
     var body: some View {
+        ForEach(sections, id: \.self) { section in
+            if let section {
+                Section(section) { toggles(options.filter { $0.section == section }) }
+            } else {
+                toggles(options.filter { $0.section == nil })
+            }
+        }
+    }
+
+    private func toggles(_ options: [SwitchOption]) -> some View {
         ForEach(options) { option in
             Toggle(option.title, isOn: Binding(
                 get: { option.isSelected },
