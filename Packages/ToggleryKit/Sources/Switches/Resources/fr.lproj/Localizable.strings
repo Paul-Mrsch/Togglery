@@ -141,3 +141,7 @@
 "%@ has its own volume control." = "%@ se règle directement sur l’appareil.";
 "This device is no longer connected." = "Cet appareil n’est plus connecté.";
 "Volume" = "Volume";
+
+/* Control Center */
+"Control Center" = "Centre de contrôle";
+"Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery." = "Ajoutez vos switches au Centre de contrôle ou à la barre des menus : ouvrez le Centre de contrôle, cliquez sur Modifier les commandes, puis choisissez Togglery.";

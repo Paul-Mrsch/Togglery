@@ -6,7 +6,14 @@ final class HiddenFilesSwitch: SwitchItem {
     var title: String { L("Show Hidden Files") }
     let symbol = "eye"
     let kind = SwitchKind.toggle
-    var onChange: (@MainActor () -> Void)?
+    var onChange: (@MainActor () -> Void)? {
+        didSet {
+            observer = onChange == nil ? nil : PreferenceObserver(domain: preference.domain, keys: [preference.key]) { [weak self] in
+                self?.onChange?()
+            }
+        }
+    }
+    private var observer: PreferenceObserver?
 
     private let preference = SystemPreference(key: "AppleShowAllFiles", domain: Automation.finder)
 

@@ -40,6 +40,10 @@ struct GeneralSettings: View {
                 .pickerStyle(.segmented)
             }
             if let darkMode { DarkModeSettings(item: darkMode) }
+            Section(L("Control Center")) {
+                Text(L("Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery."))
+                    .font(.callout).foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
     }
@@ -133,7 +137,7 @@ struct ShortcutSettings: View {
 
     var body: some View {
         Form {
-            ForEach(store.items, id: \.id) { item in
+            ForEach(store.items.filter { $0.kind != .picker }, id: \.id) { item in
                 LabeledContent {
                     ShortcutRecorder(name: item.id.shortcutName)
                 } label: {

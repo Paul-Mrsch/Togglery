@@ -43,8 +43,16 @@ struct DoNotDisturbTests {
         defaults.set(true, forKey: "doNotDisturbIsOn")
         defaults.set(Date(timeIntervalSinceNow: -60), forKey: "doNotDisturbEnd")
         let item = makeSwitch()
-        item.onChange = {}
-        for _ in 0..<200 where log.all.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        // Called last, once the new state is saved. The log is filled before that.
+        await confirmation { ended in
+            await withCheckedContinuation { done in
+                item.onChange = {
+                    item.onChange = nil
+                    ended()
+                    done.resume()
+                }
+            }
+        }
         #expect(log.all == [DoNotDisturbSwitch.shortcutOff])
         #expect(await !item.readState().isOn)
     }

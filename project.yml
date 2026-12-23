@@ -88,6 +88,7 @@ targets:
       path: Generated/Controls-Info.plist
       properties:
         CFBundleDisplayName: Togglery
+        CFBundleLocalizations: [en, fr]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ToggleryAppGroup: $(TOGGLERY_APP_GROUP)

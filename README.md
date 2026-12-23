@@ -10,7 +10,7 @@ Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · 
 
 As a list or a grid, in the order you choose, each with an optional keyboard shortcut. In English and French.
 
-**Planned:** Control Center, Home Assistant.
+**Planned:** Home Assistant.
 
 ## Build
 

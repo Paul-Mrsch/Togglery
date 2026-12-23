@@ -1,0 +1,11 @@
+"Switch" = "Switch";
+"Turns a Togglery switch on or off." = "Turns a Togglery switch on or off.";
+"Choose a Switch" = "Choose a Switch";
+"Change a Switch" = "Change a Switch";
+"Identifier" = "Identifier";
+"On" = "On";
+"Action" = "Action";
+"Runs a Togglery action." = "Runs a Togglery action.";
+"Choose an Action" = "Choose an Action";
+"Run an Action" = "Run an Action";
+"Togglery did not respond. Open it, then try again." = "Togglery did not respond. Open it, then try again.";

@@ -141,3 +141,7 @@
 "%@ has its own volume control." = "%@ has its own volume control.";
 "This device is no longer connected." = "This device is no longer connected.";
 "Volume" = "Volume";
+
+/* Control Center */
+"Control Center" = "Control Center";
+"Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery." = "Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery.";

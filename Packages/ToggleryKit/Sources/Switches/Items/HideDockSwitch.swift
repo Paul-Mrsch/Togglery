@@ -6,7 +6,14 @@ final class HideDockSwitch: SwitchItem {
     var title: String { L("Hide Dock") }
     let symbol = "dock.arrow.down.rectangle"
     let kind = SwitchKind.toggle
-    var onChange: (@MainActor () -> Void)?
+    var onChange: (@MainActor () -> Void)? {
+        didSet {
+            observer = onChange == nil ? nil : PreferenceObserver(domain: preference.domain, keys: [preference.key]) { [weak self] in
+                self?.onChange?()
+            }
+        }
+    }
+    private var observer: PreferenceObserver?
 
     private let preference = SystemPreference(key: "autohide", domain: "com.apple.dock")
 

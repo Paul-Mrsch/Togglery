@@ -61,9 +61,12 @@ public final class SwitchStore {
 
     // MARK: State
 
-    public func refreshVisible() async {
+    public func refreshVisible() async { await refresh(visibleIDs) }
+    public func refreshAll() async { await refresh(items.map(\.id)) }
+
+    private func refresh(_ ids: [SwitchID]) async {
         await withTaskGroup(of: Void.self) { group in
-            for id in visibleIDs {
+            for id in ids {
                 group.addTask { await self.refresh(id) }
             }
         }

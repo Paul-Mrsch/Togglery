@@ -35,7 +35,19 @@ final class TrueToneSwitch: SwitchItem {
     let title = "True Tone"
     let symbol = "sun.max"
     let kind = SwitchKind.toggle
-    var onChange: (@MainActor () -> Void)?
+    var onChange: (@MainActor () -> Void)? {
+        didSet {
+            // macOS offers no simple way to be told, and this rarely changes elsewhere.
+            timer?.cancel()
+            timer = onChange == nil ? nil : Task { [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(60), tolerance: .seconds(20))
+                    self?.onChange?()
+                }
+            }
+        }
+    }
+    private var timer: Task<Void, Never>?
 
     func readState() async -> SwitchState {
         guard TGTrueToneSupported() else { return SwitchState(availability: .unsupported(L("Not supported on this Mac."))) }

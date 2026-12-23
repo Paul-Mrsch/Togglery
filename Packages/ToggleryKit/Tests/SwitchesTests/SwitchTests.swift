@@ -43,10 +43,12 @@ struct SwitchTests {
 
     /// Compares with what macOS itself reports, not only with the switch's own state.
     @Test func keepAwakeHoldsAndReleasesARealAssertion() async throws {
+        // Its own name: other tests of this process hold assertions at the same time.
+        let name = "togglery.tests.\(UUID().uuidString)"
         func isHeld() async throws -> Bool {
-            try await Shell.run("/usr/bin/pmset", ["-g", "assertions"]).contains("pid \(ProcessInfo.processInfo.processIdentifier)(")
+            try await Shell.run("/usr/bin/pmset", ["-g", "assertions"]).contains(name)
         }
-        let item = KeepAwakeSwitch()
+        let item = KeepAwakeSwitch(assertionName: name)
         try await item.select(option: "30")
         #expect(try await isHeld())
         #expect(await item.readState().isOn)

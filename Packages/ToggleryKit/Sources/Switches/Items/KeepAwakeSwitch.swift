@@ -14,6 +14,8 @@ final class KeepAwakeSwitch: SwitchItem {
     private static let lidOption = "lid"
     private static let lidKey = "keepAwakeWithLidClosed"
 
+    /// Shown by `pmset -g assertions`.
+    private let assertionName: String
     private let defaults: UserDefaults
     private let lid: any LidKeeper
     private let battery: @MainActor () -> BatteryStatus?
@@ -24,9 +26,11 @@ final class KeepAwakeSwitch: SwitchItem {
     private var watch: Task<Void, Never>?
 
     init(
-        defaults: UserDefaults = .standard, lid: any LidKeeper = HelperLidKeeper(),
+        assertionName: String = "Togglery: Keep Awake", defaults: UserDefaults = .standard,
+        lid: any LidKeeper = HelperLidKeeper(),
         battery: @escaping @MainActor () -> BatteryStatus? = { Power.battery }, checkInterval: Duration = .seconds(30)
     ) {
+        self.assertionName = assertionName
         self.defaults = defaults
         self.lid = lid
         self.battery = battery
@@ -76,7 +80,7 @@ final class KeepAwakeSwitch: SwitchItem {
         // macOS drops the assertion by itself if the app quits or crashes.
         let result = IOPMAssertionCreateWithName(
             kIOPMAssertPreventUserIdleDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-            "Togglery: Keep Awake" as CFString, &assertion
+            assertionName as CFString, &assertion
         )
         guard result == kIOReturnSuccess else {
             try await stop()

@@ -9,4 +9,5 @@
 - Volume sliders, mute, and choice of the audio output and input, updated live.
 - Administrator helper for the energy modes, set separately for the battery and the power adapter.
 - Keep Awake with the lid closed. Ends when the battery reaches 10%, and normal sleep always comes back.
-- Prototype of the Control Center control.
+- Two Control Center controls, one for switches and one for actions. They open the app when it is closed.
+- Settings changed outside of the app are followed live.

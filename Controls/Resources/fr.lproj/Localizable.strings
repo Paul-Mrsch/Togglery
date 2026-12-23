@@ -1,0 +1,11 @@
+"Switch" = "Interrupteur";
+"Turns a Togglery switch on or off." = "Active ou désactive un switch de Togglery.";
+"Choose a Switch" = "Choisir un switch";
+"Change a Switch" = "Changer un switch";
+"Identifier" = "Identifiant";
+"On" = "Activé";
+"Action" = "Action";
+"Runs a Togglery action." = "Lance une action de Togglery.";
+"Choose an Action" = "Choisir une action";
+"Run an Action" = "Lancer une action";
+"Togglery did not respond. Open it, then try again." = "Togglery n’a pas répondu. Ouvrez l’app, puis réessayez.";
