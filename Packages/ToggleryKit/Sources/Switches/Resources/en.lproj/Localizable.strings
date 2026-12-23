@@ -181,3 +181,11 @@
 "No result." = "No result.";
 "Refresh" = "Refresh";
 "Locks, alarms and doors are not offered." = "Locks, alarms and doors are not offered.";
+
+/* Updates and licenses */
+"Update to %@" = "Update to %@";
+"Check for Updates…" = "Check for Updates…";
+"Check automatically" = "Check automatically";
+"Source Code" = "Source Code";
+"Licenses" = "Licenses";
+"Close" = "Close";

@@ -4,6 +4,7 @@ import ToggleryCore
 
 struct PanelView: View {
     @Environment(SwitchStore.self) private var store
+    @Environment(Updater.self) private var updater
     @Environment(\.openSettings) private var openSettings
     @State private var contentHeight: CGFloat = 0
 
@@ -68,6 +69,10 @@ struct PanelView: View {
                 openSettings()
             }
             Spacer()
+            if let version = updater.newVersion {
+                Button(L("Update to %@", version), systemImage: "arrow.down.circle.fill", action: updater.check)
+                    .foregroundStyle(.tint)
+            }
             Button(L("Quit Togglery"), systemImage: "power") { NSApp.terminate(nil) }
                 .labelStyle(.iconOnly)
                 .help(L("Quit Togglery"))

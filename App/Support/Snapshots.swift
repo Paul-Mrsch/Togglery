@@ -21,21 +21,23 @@ enum Snapshots {
             await store.refreshVisible()
             try? await Task.sleep(for: .seconds(2))
             await store.refreshVisible()
+            let updater = Updater()
             for dark in [false, true] {
                 let suffix = dark ? "dark" : "light"
                 for layout in PanelLayout.allCases {
                     store.layout = layout
-                    await render(PanelView().environment(store), dark: dark, to: folder.appending(path: "panel-\(layout.rawValue)-\(suffix).png"))
+                    await render(PanelView().environment(store).environment(updater), dark: dark, to: folder.appending(path: "panel-\(layout.rawValue)-\(suffix).png"))
                 }
             }
             // Lets the previous panel finish closing, since closing cancels the question.
             try? await Task.sleep(for: .milliseconds(500))
             await store.activate(SwitchID("emptyTrash"))
-            await render(PanelView().environment(store), dark: false, to: folder.appending(path: "panel-confirm.png"))
+            await render(PanelView().environment(store).environment(updater), dark: false, to: folder.appending(path: "panel-confirm.png"))
             let size = CGSize(width: 480, height: 440)
             await render(GeneralSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-general.png"))
             await render(SwitchSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-switches.png"))
             await render(ShortcutSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-shortcuts.png"))
+            await render(AboutView().environment(updater).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-about.png"))
             await render(PermissionSettings().frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-permissions.png"))
             await render(HomeAssistantSettings().environment(home).frame(width: 560, height: 640), dark: false, to: folder.appending(path: "settings-home-assistant.png"))
             await render(WelcomeView {}.environment(store), dark: false, to: folder.appending(path: "welcome.png"))

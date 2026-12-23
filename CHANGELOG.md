@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+First version.
 
 - Menu bar panel as a list or a grid, with custom order and selection.
 - 29 switches, global keyboard shortcuts, open at login, English and French.
@@ -12,3 +14,4 @@
 - Two Control Center controls, one for switches and one for actions. They open the app when it is closed.
 - Settings changed outside of the app are followed live.
 - Home Assistant lights, plugs, virtual switches, scenes and scripts as switches, with live states and brightness.
+- Automatic updates, signed.

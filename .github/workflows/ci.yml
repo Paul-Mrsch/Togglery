@@ -18,4 +18,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen generate
-      - run: xcodebuild -project Togglery.xcodeproj -scheme Togglery -configuration Debug CODE_SIGNING_ALLOWED=NO build
+      - run: xcodebuild -project Togglery.xcodeproj -scheme Togglery -configuration Debug -packageAuthorizationProvider netrc CODE_SIGNING_ALLOWED=NO build

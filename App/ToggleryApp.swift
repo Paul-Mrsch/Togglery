@@ -10,6 +10,7 @@ struct ToggleryApp: App {
         MenuBarExtra("Togglery", systemImage: "switch.2") {
             PanelView()
                 .environment(delegate.store)
+                .environment(delegate.updater)
         }
         .menuBarExtraStyle(.window)
 
@@ -17,6 +18,7 @@ struct ToggleryApp: App {
             SettingsView()
                 .environment(delegate.store)
                 .environment(delegate.home)
+                .environment(delegate.updater)
         }
     }
 }
@@ -25,6 +27,7 @@ struct ToggleryApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let home: HomeAssistantService
     let store: SwitchStore
+    let updater = Updater()
     private let macItems = Catalog.makeItems()
     private lazy var controlCenter = ControlCenterBridge(store: store)
 
@@ -49,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         GlobalShortcuts.register(store: store)
         Task { await home.start() }
         controlCenter?.start()
+        updater.start()
         WelcomeWindow.showOnce(store: store)
     }
 }

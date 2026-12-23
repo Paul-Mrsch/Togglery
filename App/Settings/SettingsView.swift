@@ -162,15 +162,42 @@ private struct ShortcutRecorder: NSViewRepresentable {
 }
 
 struct AboutView: View {
+    @Environment(Updater.self) private var updater
+    @State private var showsLicenses = false
     private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
 
     var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "switch.2").font(.system(size: 48)).foregroundStyle(.tint)
+        @Bindable var updater = updater
+        VStack(spacing: 10) {
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
             Text(verbatim: "Togglery").font(.title.bold())
             Text(L("Version %@", version)).foregroundStyle(.secondary)
-            Text(L("Free software under the GPL v3 license.")).font(.callout)
+            if updater.isAvailable {
+                Button(L("Check for Updates…"), action: updater.check)
+                Toggle(L("Check automatically"), isOn: $updater.checksAutomatically)
+            }
+            Text(L("Free software under the GPL v3 license.")).font(.callout).padding(.top, 8)
+            HStack {
+                Link(L("Source Code"), destination: URL(string: "https://github.com/Paul-Mrsch/Togglery")!)
+                Button(L("Licenses")) { showsLicenses = true }.buttonStyle(.link)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .sheet(isPresented: $showsLicenses) { LicensesView() }
+    }
+}
+
+/// The licenses of the libraries, which must come with every copy of the app.
+private struct LicensesView: View {
+    @Environment(\.dismiss) private var dismiss
+    private let text = Bundle.main.url(forResource: "ThirdPartyLicenses", withExtension: "txt")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+
+    var body: some View {
+        VStack {
+            ScrollView { Text(text).font(.caption.monospaced()).textSelection(.enabled).padding() }
+            Button(L("Close")) { dismiss() }.keyboardShortcut(.defaultAction).padding(.bottom)
+        }
+        .frame(width: 540, height: 400)
     }
 }
