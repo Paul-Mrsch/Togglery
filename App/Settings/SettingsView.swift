@@ -27,7 +27,7 @@ struct GeneralSettings: View {
         @Bindable var store = store
         Form {
             Section {
-                Toggle(L("Open at login"), isOn: Binding(get: { launchAtLogin.isEnabled }, set: launchAtLogin.setEnabled))
+                Toggle(L("Open at login"), isOn: Binding(get: { launchAtLogin.isEnabled }, set: { launchAtLogin.setEnabled($0) }))
                 if let error = launchAtLogin.lastError {
                     Text(L("This setting could not be changed: %@", error)).font(.caption).foregroundStyle(.red)
                 }

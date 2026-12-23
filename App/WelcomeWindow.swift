@@ -46,7 +46,7 @@ struct WelcomeView: View {
                     Text(L("Grid")).tag(PanelLayout.grid)
                 }
                 .pickerStyle(.segmented)
-                Toggle(L("Open at login"), isOn: Binding(get: { launchAtLogin.isEnabled }, set: launchAtLogin.setEnabled))
+                Toggle(L("Open at login"), isOn: Binding(get: { launchAtLogin.isEnabled }, set: { launchAtLogin.setEnabled($0) }))
             }
             .frame(width: 240)
             Button(L("Get Started"), action: close)
