@@ -20,7 +20,7 @@ settings:
     # On a Mac, an App Group that starts with the team needs no particular profile.
     TOGGLERY_APP_GROUP: $(DEVELOPMENT_TEAM).com.pmareschi.togglery
     # Public half of the key that signs updates. Without it, the app does not look for updates.
-    TOGGLERY_UPDATE_KEY: ""
+    TOGGLERY_UPDATE_KEY: "BcLROcwytMWGo4WVrIO5p0tjbqHf820MZ9nG2eD9ccc="
 
 packages:
   ToggleryKit:
