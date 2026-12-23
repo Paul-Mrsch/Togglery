@@ -1,0 +1,120 @@
+name: Togglery
+
+options:
+  bundleIdPrefix: com.pmareschi
+  createIntermediateGroups: true
+  developmentRegion: en
+  deploymentTarget:
+    macOS: "26.0"
+
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    # On a Mac, an App Group that starts with the team needs no particular profile.
+    TOGGLERY_APP_GROUP: $(DEVELOPMENT_TEAM).com.pmareschi.togglery
+
+packages:
+  ToggleryKit:
+    path: Packages/ToggleryKit
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "3.1.0"
+
+targets:
+  Togglery:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - path: Helper/com.pmareschi.togglery.helper.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchDaemons
+    dependencies:
+      - package: ToggleryKit
+        product: Switches
+      - package: KeyboardShortcuts
+      - target: ToggleryControls
+      - target: ToggleryHelper
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Togglery
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, fr]
+        LSApplicationCategoryType: public.app-category.utilities
+        # Menu bar app: no Dock icon.
+        LSUIElement: true
+        ToggleryAppGroup: $(TOGGLERY_APP_GROUP)
+        NSAppleEventsUsageDescription: Togglery controls the Finder, the Dock and your music player when you use their switches.
+    entitlements:
+      path: Generated/App.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+        com.apple.security.application-groups: [$(TOGGLERY_APP_GROUP)]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery
+    scheme:
+      testTargets:
+        - package: ToggleryKit/ToggleryCoreTests
+        - package: ToggleryKit/SwitchesTests
+
+  # Control Center. Sandboxed, as macOS requires, so it only passes requests to the app.
+  ToggleryControls:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Controls
+    dependencies:
+      - package: ToggleryKit
+        product: ToggleryCore
+    info:
+      path: Generated/Controls-Info.plist
+      properties:
+        CFBundleDisplayName: Togglery
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ToggleryAppGroup: $(TOGGLERY_APP_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Controls.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [$(TOGGLERY_APP_GROUP)]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery.controls
+
+  # Runs as administrator once the user has allowed it.
+  ToggleryHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Helper
+        excludes: ["*.plist"]
+    dependencies:
+      - package: ToggleryKit
+        product: ToggleryCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery.helper
+        # Without an embedded Info.plist, a command line tool is signed with its file name instead of its identifier,
+        # and the app would refuse to talk to it.
+        GENERATE_INFOPLIST_FILE: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        SKIP_INSTALL: YES

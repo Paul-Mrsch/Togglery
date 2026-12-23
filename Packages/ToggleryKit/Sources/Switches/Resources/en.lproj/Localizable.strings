@@ -1,0 +1,78 @@
+/* Switches */
+"Hide Desktop Icons" = "Hide Desktop Icons";
+"Hide Widgets" = "Hide Widgets";
+"Stage Manager" = "Stage Manager";
+"Show Hidden Files" = "Show Hidden Files";
+"Hide Dock" = "Hide Dock";
+"Empty Trash" = "Empty Trash";
+"Play Music" = "Play Music";
+"Hide Windows" = "Hide Windows";
+"Empty Clipboard" = "Empty Clipboard";
+"Eject Disks" = "Eject Disks";
+"Keep Awake" = "Keep Awake";
+"Screen Saver" = "Screen Saver";
+"Turn Off Display" = "Turn Off Display";
+"Mute Microphone" = "Mute Microphone";
+"Clear Xcode Cache" = "Clear Xcode Cache";
+
+/* Details */
+"Empty" = "Empty";
+"1 item" = "1 item";
+"%d items" = "%d items";
+"No disk to eject" = "No disk to eject";
+"1 disk" = "1 disk";
+"%d disks" = "%d disks";
+"Until %@" = "Until %@";
+"Until turned off" = "Until turned off";
+"1 hour" = "1 hour";
+"%d hours" = "%d hours";
+"%d minutes" = "%d minutes";
+"Calculating…" = "Calculating…";
+
+/* Confirmations and errors */
+"Permanently delete the items in the Trash?" = "Permanently delete the items in the Trash?";
+"Delete Xcode's DerivedData? Xcode will rebuild it." = "Delete Xcode's DerivedData? Xcode will rebuild it.";
+"Allow Togglery to control %@ in System Settings › Privacy & Security › Automation." = "Allow Togglery to control %@ in System Settings › Privacy & Security › Automation.";
+"%@ did not respond as expected." = "%@ did not respond as expected.";
+"macOS refused to change this setting." = "macOS refused to change this setting.";
+"macOS refused to keep the Mac awake." = "macOS refused to keep the Mac awake.";
+"Finder is busy. The change will show the next time it restarts." = "Finder is busy. The change will show the next time it restarts.";
+"Open Music or Spotify first." = "Open Music or Spotify first.";
+"Still in use: %@" = "Still in use: %@";
+"No microphone found." = "No microphone found.";
+"This microphone cannot be muted." = "This microphone cannot be muted.";
+"Xcode keeps this cache inside each project." = "Xcode keeps this cache inside each project.";
+"Some items are in use. Quit Xcode and try again." = "Some items are in use. Quit Xcode and try again.";
+
+/* Interface */
+"Settings…" = "Settings…";
+"Quit Togglery" = "Quit Togglery";
+"Run" = "Run";
+"Confirm" = "Confirm";
+"Cancel" = "Cancel";
+"Options" = "Options";
+"Dismiss" = "Dismiss";
+"No switch selected. Add some in Settings." = "No switch selected. Add some in Settings.";
+"General" = "General";
+"Switches" = "Switches";
+"Shortcuts" = "Shortcuts";
+"About" = "About";
+"Panel" = "Panel";
+"List" = "List";
+"Grid" = "Grid";
+"Open at login" = "Open at login";
+"Ask before deleting" = "Ask before deleting";
+"Shown in the panel" = "Shown in the panel";
+"Available" = "Available";
+"Drag to reorder." = "Drag to reorder.";
+"Add" = "Add";
+"Remove" = "Remove";
+"Version %@" = "Version %@";
+"Free software under the GPL v3 license." = "Free software under the GPL v3 license.";
+"This setting could not be changed: %@" = "This setting could not be changed: %@";
+
+/* Energy */
+"Low Power Mode" = "Low Power Mode";
+"Allow Togglery in System Settings › General › Login Items, then try again." = "Allow Togglery in System Settings › General › Login Items, then try again.";
+"The administrator helper could not be installed." = "The administrator helper could not be installed.";
+"The administrator helper did not respond." = "The administrator helper did not respond.";

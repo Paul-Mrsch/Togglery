@@ -1,0 +1,44 @@
+# Togglery
+
+Every switch of your Mac in the menu bar: hide the desktop icons, keep the Mac awake, mute the microphone, empty the Trash, and more. Free and open source (GPL v3).
+
+> Early development. No release yet: build it from source.
+
+## Switches
+
+Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · Keep awake · Screen saver · Display off · Microphone · Music · Eject disks · Clipboard · Trash · Xcode cache · Low Power Mode
+
+As a list or a grid, in the order you choose, each with an optional keyboard shortcut. In English and French.
+
+**Planned:** Dark Mode, Night Shift, True Tone, screen lock, resolution, headphones, keyboard lock, screen cleaning, Do Not Disturb, energy modes, audio devices and volume, Control Center, Home Assistant.
+
+## Build
+
+Requires macOS 26, Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+cp Config/Local.xcconfig.example Config/Local.xcconfig   # then enter your Apple team
+xcodegen generate
+open Togglery.xcodeproj
+```
+
+Unit tests: `swift test --package-path Packages/ToggleryKit`
+
+## How it is made
+
+| Folder | Role |
+|---|---|
+| `App` | Menu bar panel, settings, keyboard shortcuts |
+| `Controls` | Control Center extension, sandboxed: it only passes requests to the app |
+| `Helper` | Administrator helper with a fixed list of commands. It only answers to the app, checked by its signature |
+| `Packages/ToggleryKit` | Switch model (`ToggleryCore`) and one file per switch (`Switches`) |
+
+To add a switch, implement `SwitchItem`, add it to `Catalog`, and add its texts to both `Localizable.strings`.
+
+Some switches rely on macOS features that Apple does not document, so Togglery cannot be on the App Store.
+
+---
+
+**Français** : tous les interrupteurs de votre Mac dans la barre des menus. Logiciel libre, en cours de développement.
+
+Togglery is an independent project. It is not affiliated with Apple or with any similar app.

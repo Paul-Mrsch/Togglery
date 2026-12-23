@@ -1,0 +1,3 @@
+// Settings shared by every developer. The signing team goes in Local.xcconfig, which Git ignores.
+CODE_SIGN_STYLE = Automatic
+#include? "Local.xcconfig"

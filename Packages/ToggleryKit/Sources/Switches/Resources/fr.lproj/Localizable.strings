@@ -1,0 +1,78 @@
+/* Switches */
+"Hide Desktop Icons" = "Masquer les icônes du bureau";
+"Hide Widgets" = "Masquer les widgets";
+"Stage Manager" = "Stage Manager";
+"Show Hidden Files" = "Afficher les fichiers cachés";
+"Hide Dock" = "Masquer le Dock";
+"Empty Trash" = "Vider la corbeille";
+"Play Music" = "Lire la musique";
+"Hide Windows" = "Masquer les fenêtres";
+"Empty Clipboard" = "Vider le presse-papiers";
+"Eject Disks" = "Éjecter les disques";
+"Keep Awake" = "Garder éveillé";
+"Screen Saver" = "Économiseur d’écran";
+"Turn Off Display" = "Éteindre l’écran";
+"Mute Microphone" = "Couper le micro";
+"Clear Xcode Cache" = "Vider le cache Xcode";
+
+/* Details */
+"Empty" = "Vide";
+"1 item" = "1 élément";
+"%d items" = "%d éléments";
+"No disk to eject" = "Aucun disque à éjecter";
+"1 disk" = "1 disque";
+"%d disks" = "%d disques";
+"Until %@" = "Jusqu’à %@";
+"Until turned off" = "Jusqu’à l’arrêt manuel";
+"1 hour" = "1 heure";
+"%d hours" = "%d heures";
+"%d minutes" = "%d minutes";
+"Calculating…" = "Calcul…";
+
+/* Confirmations and errors */
+"Permanently delete the items in the Trash?" = "Supprimer définitivement le contenu de la corbeille ?";
+"Delete Xcode's DerivedData? Xcode will rebuild it." = "Supprimer DerivedData ? Xcode le recréera.";
+"Allow Togglery to control %@ in System Settings › Privacy & Security › Automation." = "Autorisez Togglery à contrôler %@ dans Réglages Système › Confidentialité et sécurité › Automatisation.";
+"%@ did not respond as expected." = "%@ n’a pas répondu comme prévu.";
+"macOS refused to change this setting." = "macOS a refusé de modifier ce réglage.";
+"macOS refused to keep the Mac awake." = "macOS a refusé de garder le Mac éveillé.";
+"Finder is busy. The change will show the next time it restarts." = "Le Finder est occupé. Le changement sera visible à son prochain redémarrage.";
+"Open Music or Spotify first." = "Ouvrez d’abord Musique ou Spotify.";
+"Still in use: %@" = "Encore utilisé : %@";
+"No microphone found." = "Aucun micro détecté.";
+"This microphone cannot be muted." = "Ce micro ne peut pas être coupé.";
+"Xcode keeps this cache inside each project." = "Xcode range ce cache dans chaque projet.";
+"Some items are in use. Quit Xcode and try again." = "Certains éléments sont utilisés. Quittez Xcode, puis réessayez.";
+
+/* Interface */
+"Settings…" = "Réglages…";
+"Quit Togglery" = "Quitter Togglery";
+"Run" = "Lancer";
+"Confirm" = "Confirmer";
+"Cancel" = "Annuler";
+"Options" = "Options";
+"Dismiss" = "Fermer";
+"No switch selected. Add some in Settings." = "Aucun switch sélectionné. Ajoutez-en dans les réglages.";
+"General" = "Général";
+"Switches" = "Switches";
+"Shortcuts" = "Raccourcis";
+"About" = "À propos";
+"Panel" = "Panneau";
+"List" = "Liste";
+"Grid" = "Grille";
+"Open at login" = "Ouvrir au démarrage";
+"Ask before deleting" = "Demander avant de supprimer";
+"Shown in the panel" = "Affichés dans le panneau";
+"Available" = "Disponibles";
+"Drag to reorder." = "Faites glisser pour réordonner.";
+"Add" = "Ajouter";
+"Remove" = "Retirer";
+"Version %@" = "Version %@";
+"Free software under the GPL v3 license." = "Logiciel libre sous licence GPL v3.";
+"This setting could not be changed: %@" = "Réglage impossible : %@";
+
+/* Energy */
+"Low Power Mode" = "Mode économie d’énergie";
+"Allow Togglery in System Settings › General › Login Items, then try again." = "Autorisez Togglery dans Réglages Système › Général › Ouverture, puis réessayez.";
+"The administrator helper could not be installed." = "L’assistant administrateur n’a pas pu être installé.";
+"The administrator helper did not respond." = "L’assistant administrateur n’a pas répondu.";
