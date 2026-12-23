@@ -11,3 +11,4 @@
 - Keep Awake with the lid closed. Ends when the battery reaches 10%, and normal sleep always comes back.
 - Two Control Center controls, one for switches and one for actions. They open the app when it is closed.
 - Settings changed outside of the app are followed live.
+- Home Assistant lights, plugs, virtual switches, scenes and scripts as switches, with live states and brightness.

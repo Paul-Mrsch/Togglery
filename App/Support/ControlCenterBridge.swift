@@ -65,6 +65,8 @@ final class ControlCenterBridge {
     }
 
     private func set(_ id: SwitchID, _ isOn: Bool) async {
+        // The app may have just been opened for this, and not be connected yet.
+        await store.item(id)?.prepare()
         await store.refresh(id)
         guard store.item(id)?.kind == .toggle, store.state(id).isOn != isOn else { return }
         await store.activate(id, confirmed: true)

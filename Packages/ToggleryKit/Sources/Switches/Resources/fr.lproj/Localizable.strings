@@ -145,3 +145,39 @@
 /* Control Center */
 "Control Center" = "Centre de contrôle";
 "Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery." = "Ajoutez vos switches au Centre de contrôle ou à la barre des menus : ouvrez le Centre de contrôle, cliquez sur Modifier les commandes, puis choisissez Togglery.";
+
+/* Home Assistant */
+"The token could not be saved in the Keychain: %@" = "Le jeton n’a pas pu être enregistré dans le Trousseau : %@";
+"This address is not valid." = "Cette adresse n’est pas valide.";
+"Enter an access token for this address." = "Saisissez un jeton d’accès pour cette adresse.";
+"Not connected to Home Assistant." = "Non connecté à Home Assistant.";
+"Connecting to Home Assistant…" = "Connexion à Home Assistant…";
+"Home Assistant refused the access token." = "Home Assistant a refusé le jeton d’accès.";
+"Home Assistant cannot be reached at this address." = "Home Assistant est injoignable à cette adresse.";
+"The security certificate of this server is not trusted." = "Le certificat de sécurité de ce serveur n’est pas reconnu.";
+"This address does not answer like Home Assistant." = "Cette adresse ne répond pas comme Home Assistant.";
+"Home Assistant did not answer in time." = "Home Assistant n’a pas répondu à temps.";
+"The connection to Home Assistant was lost." = "La connexion à Home Assistant a été perdue.";
+"Home Assistant refused: %@" = "Home Assistant a refusé : %@";
+"No longer in Home Assistant." = "N’existe plus dans Home Assistant.";
+"This device does not answer." = "Cet appareil ne répond pas.";
+"Brightness" = "Luminosité";
+"Server" = "Serveur";
+"Address" = "Adresse";
+"Access token" = "Jeton d’accès";
+"Connect" = "Se connecter";
+"Connected" = "Connecté";
+"Forget This Server" = "Oublier ce serveur";
+"Forget this server, its token and the chosen entities?" = "Oublier ce serveur, son jeton et les entités choisies ?";
+"In Home Assistant, open your profile, then Security, and create a long-lived access token. It is kept in your Keychain." = "Dans Home Assistant, ouvrez votre profil, puis Sécurité, et créez un jeton d’accès longue durée. Il est conservé dans votre Trousseau.";
+"This address is not encrypted: on the internet, others could read your token. Use an https address." = "Cette adresse n’est pas chiffrée : sur Internet, d’autres pourraient lire votre jeton. Utilisez une adresse https.";
+"If macOS asks, allow Togglery to find devices on your local network." = "Si macOS le demande, autorisez Togglery à trouver des appareils sur votre réseau local.";
+"Lights" = "Lumières";
+"Plugs and switches" = "Prises et interrupteurs";
+"Virtual switches" = "Interrupteurs virtuels";
+"Scenes" = "Scènes";
+"Scripts" = "Scripts";
+"Search" = "Rechercher";
+"No result." = "Aucun résultat.";
+"Refresh" = "Actualiser";
+"Locks, alarms and doors are not offered." = "Les serrures, les alarmes et les portes ne sont pas proposées.";

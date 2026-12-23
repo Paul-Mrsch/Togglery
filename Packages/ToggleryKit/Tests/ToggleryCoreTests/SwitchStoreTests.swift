@@ -133,4 +133,21 @@ struct SwitchStoreTests {
         await store.setLevel(0.5, for: a.id)
         #expect(store.failure?.message == "unplugged")
     }
+
+    @Test func listOfSwitchesCanChange() async {
+        let store = makeStore(), d = FakeSwitch("d")
+        store.move(from: [1], to: 0)
+        d.isOn = true
+        store.setItems([a, c, d])
+        // The order is kept, and the new one comes last.
+        #expect(store.visibleIDs == [a.id, d.id])
+        #expect(b.onChange == nil && d.onChange != nil)
+        for _ in 0..<100 where !store.state(d.id).isOn { try? await Task.sleep(for: .milliseconds(5)) }
+        #expect(store.state(d.id).isOn)
+        #expect(SwitchStore(items: [a, b, c, d], defaultVisible: [], defaults: defaults).visibleIDs == [a.id, d.id])
+        // Hidden ones stay hidden.
+        store.setVisible(false, d.id)
+        store.setItems([a, d])
+        #expect(store.visibleIDs == [a.id])
+    }
 }

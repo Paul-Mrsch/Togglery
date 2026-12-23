@@ -1,2 +1,3 @@
 "NSAppleEventsUsageDescription" = "Togglery contrôle le Finder, le Dock et votre lecteur de musique lorsque vous utilisez leurs switches.";
 "NSBluetoothAlwaysUsageDescription" = "Togglery connecte votre casque et affiche son niveau de batterie.";
+"NSLocalNetworkUsageDescription" = "Togglery se connecte à votre serveur Home Assistant, si vous en ajoutez un.";

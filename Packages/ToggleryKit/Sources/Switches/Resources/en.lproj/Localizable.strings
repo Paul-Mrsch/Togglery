@@ -145,3 +145,39 @@
 /* Control Center */
 "Control Center" = "Control Center";
 "Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery." = "Add your switches to Control Center or the menu bar: open Control Center, click Edit Controls, then choose Togglery.";
+
+/* Home Assistant */
+"The token could not be saved in the Keychain: %@" = "The token could not be saved in the Keychain: %@";
+"This address is not valid." = "This address is not valid.";
+"Enter an access token for this address." = "Enter an access token for this address.";
+"Not connected to Home Assistant." = "Not connected to Home Assistant.";
+"Connecting to Home Assistant…" = "Connecting to Home Assistant…";
+"Home Assistant refused the access token." = "Home Assistant refused the access token.";
+"Home Assistant cannot be reached at this address." = "Home Assistant cannot be reached at this address.";
+"The security certificate of this server is not trusted." = "The security certificate of this server is not trusted.";
+"This address does not answer like Home Assistant." = "This address does not answer like Home Assistant.";
+"Home Assistant did not answer in time." = "Home Assistant did not answer in time.";
+"The connection to Home Assistant was lost." = "The connection to Home Assistant was lost.";
+"Home Assistant refused: %@" = "Home Assistant refused: %@";
+"No longer in Home Assistant." = "No longer in Home Assistant.";
+"This device does not answer." = "This device does not answer.";
+"Brightness" = "Brightness";
+"Server" = "Server";
+"Address" = "Address";
+"Access token" = "Access token";
+"Connect" = "Connect";
+"Connected" = "Connected";
+"Forget This Server" = "Forget This Server";
+"Forget this server, its token and the chosen entities?" = "Forget this server, its token and the chosen entities?";
+"In Home Assistant, open your profile, then Security, and create a long-lived access token. It is kept in your Keychain." = "In Home Assistant, open your profile, then Security, and create a long-lived access token. It is kept in your Keychain.";
+"This address is not encrypted: on the internet, others could read your token. Use an https address." = "This address is not encrypted: on the internet, others could read your token. Use an https address.";
+"If macOS asks, allow Togglery to find devices on your local network." = "If macOS asks, allow Togglery to find devices on your local network.";
+"Lights" = "Lights";
+"Plugs and switches" = "Plugs and switches";
+"Virtual switches" = "Virtual switches";
+"Scenes" = "Scenes";
+"Scripts" = "Scripts";
+"Search" = "Search";
+"No result." = "No result.";
+"Refresh" = "Refresh";
+"Locks, alarms and doors are not offered." = "Locks, alarms and doors are not offered.";

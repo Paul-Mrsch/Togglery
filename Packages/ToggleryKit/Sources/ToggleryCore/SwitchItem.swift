@@ -44,16 +44,19 @@ public struct SwitchState: Equatable, Sendable {
     public var options: [SwitchOption]
     /// From 0 to 1, for a switch that also has a slider. Nil when it cannot be changed for now.
     public var level: Double?
+    /// Whether the level has no effect for now, as when the sound is muted.
+    public var isLevelIdle = false
 
     public init(
         isOn: Bool = false, detail: String? = nil,
-        availability: SwitchAvailability = .available, options: [SwitchOption] = [], level: Double? = nil
+        availability: SwitchAvailability = .available, options: [SwitchOption] = [], level: Double? = nil, isLevelIdle: Bool = false
     ) {
         self.isOn = isOn
         self.detail = detail
         self.availability = availability
         self.options = options
         self.level = level
+        self.isLevelIdle = isLevelIdle
     }
 }
 
@@ -71,13 +74,15 @@ public protocol SwitchItem: AnyObject {
     var title: String { get }
     var symbol: String { get }
     var kind: SwitchKind { get }
-    /// Whether the panel shows a slider, for `SwitchState.level`.
-    var hasLevel: Bool { get }
+    /// The name of the slider shown in the panel for `SwitchState.level`. Nil without a slider.
+    var levelTitle: String? { get }
     /// Asked before running, for actions that cannot be undone.
     var confirmation: String? { get }
     /// Called by the switch when its state changes outside of a user action.
     var onChange: (@MainActor () -> Void)? { get set }
 
+    /// Waits until the switch can be used, for one that depends on a connection.
+    func prepare() async
     /// Reads the real system state. Must never trigger a permission prompt.
     func readState() async -> SwitchState
     /// `on` is ignored by actions.
@@ -89,7 +94,9 @@ public protocol SwitchItem: AnyObject {
 
 extension SwitchItem {
     public var confirmation: String? { nil }
-    public var hasLevel: Bool { false }
+    public var levelTitle: String? { nil }
+    public var hasLevel: Bool { levelTitle != nil }
+    public func prepare() async {}
     public func select(option: String) async throws {}
     public func setLevel(_ level: Double) async throws {}
 }

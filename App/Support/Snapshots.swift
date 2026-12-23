@@ -6,7 +6,7 @@ import ToggleryCore
 /// `Togglery --snapshots <folder>` draws the panel and the settings to PNG files, then quits.
 @MainActor
 enum Snapshots {
-    static func renderIfRequested(store: SwitchStore) -> Bool {
+    static func renderIfRequested(home: HomeAssistantService) -> Bool {
         let arguments = CommandLine.arguments
         guard let index = arguments.firstIndex(of: "--snapshots"), arguments.indices.contains(index + 1) else { return false }
         let folder = URL(filePath: arguments[index + 1], directoryHint: .isDirectory)
@@ -14,7 +14,10 @@ enum Snapshots {
             // Separate preferences, so that the user's own are left alone.
             let defaults = UserDefaults(suiteName: "togglery.snapshots")!
             defaults.removePersistentDomain(forName: "togglery.snapshots")
-            let store = SwitchStore(items: Catalog.makeItems(), defaultVisible: Catalog.makeItems().map(\.id), defaults: defaults)
+            await Diagnostics.connectToTestServer(home)
+            // Those of the test server come first, to be seen without scrolling.
+            let items = home.items + Catalog.makeItems()
+            let store = SwitchStore(items: items, defaultVisible: items.map(\.id), defaults: defaults)
             await store.refreshVisible()
             try? await Task.sleep(for: .seconds(2))
             await store.refreshVisible()
@@ -34,7 +37,9 @@ enum Snapshots {
             await render(SwitchSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-switches.png"))
             await render(ShortcutSettings().environment(store).frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-shortcuts.png"))
             await render(PermissionSettings().frame(width: size.width, height: size.height), dark: false, to: folder.appending(path: "settings-permissions.png"))
+            await render(HomeAssistantSettings().environment(home).frame(width: 560, height: 640), dark: false, to: folder.appending(path: "settings-home-assistant.png"))
             await render(WelcomeView {}.environment(store), dark: false, to: folder.appending(path: "welcome.png"))
+            if Diagnostics.usesTestServer { await home.disconnect() }
             NSApp.terminate(nil)
         }
         return true

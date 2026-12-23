@@ -97,8 +97,8 @@ struct LevelSlider: View {
             if !isEditing { held = nil }
         }
         .controlSize(.small)
-        .opacity(store.state(item.id).isOn ? 0.5 : 1)
-        .accessibilityLabel("\(L("Volume")) – \(item.title)")
+        .opacity(store.state(item.id).isLevelIdle ? 0.5 : 1)
+        .accessibilityLabel("\(item.levelTitle ?? "") – \(item.title)")
     }
 }
 

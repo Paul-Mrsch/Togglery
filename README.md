@@ -10,7 +10,7 @@ Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · 
 
 As a list or a grid, in the order you choose, each with an optional keyboard shortcut. In English and French.
 
-**Planned:** Home Assistant.
+**Home Assistant:** use your lights, plugs, virtual switches, scenes and scripts like any other switch. The access token stays in your Keychain and is only sent to the address you typed. Locks, alarms and doors are not offered.
 
 ## Build
 
@@ -31,7 +31,7 @@ Unit tests: `swift test --package-path Packages/ToggleryKit`
 | `App` | Menu bar panel, settings, keyboard shortcuts |
 | `Controls` | Control Center extension, sandboxed: it only passes requests to the app |
 | `Helper` | Administrator helper with a fixed list of commands. It only answers to the app, checked by its signature, and restores normal sleep if the app or the helper stops |
-| `Packages/ToggleryKit` | Switch model (`ToggleryCore`), one file per switch (`Switches`), undocumented macOS features (`SystemBridge`) |
+| `Packages/ToggleryKit` | Switch model (`ToggleryCore`), one file per switch (`Switches`), Home Assistant client (`HomeAssistant`), undocumented macOS features (`SystemBridge`) |
 
 To add a switch, implement `SwitchItem`, add it to `Catalog`, and add its texts to both `Localizable.strings`.
 

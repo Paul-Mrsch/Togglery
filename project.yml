@@ -41,6 +41,8 @@ targets:
     dependencies:
       - package: ToggleryKit
         product: Switches
+      - package: ToggleryKit
+        product: HomeAssistant
       - package: KeyboardShortcuts
       - target: ToggleryControls
       - target: ToggleryHelper
@@ -61,6 +63,10 @@ targets:
         ToggleryAppGroup: $(TOGGLERY_APP_GROUP)
         # Translated in App/Resources/*/InfoPlist.strings.
         NSAppleEventsUsageDescription: Togglery controls the Finder, the Dock and your music player when you use their switches.
+        NSLocalNetworkUsageDescription: Togglery connects to your Home Assistant server, if you add one.
+        # Home Assistant uses plain HTTP at home by default. The settings warn about it outside of home.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
         NSBluetoothAlwaysUsageDescription: Togglery connects your headphones and shows their battery level.
     entitlements:
       path: Generated/App.entitlements
@@ -73,6 +79,7 @@ targets:
     scheme:
       testTargets:
         - package: ToggleryKit/ToggleryCoreTests
+        - package: ToggleryKit/HomeAssistantTests
         - package: ToggleryKit/SwitchesTests
 
   # Control Center. Sandboxed, as macOS requires, so it only passes requests to the app.

@@ -8,11 +8,12 @@ struct SettingsView: View {
         TabView {
             Tab(L("General"), systemImage: "gearshape") { GeneralSettings() }
             Tab(L("Switches"), systemImage: "switch.2") { SwitchSettings() }
+            Tab("Home Assistant", systemImage: "house") { HomeAssistantSettings() }
             Tab(L("Shortcuts"), systemImage: "keyboard") { ShortcutSettings() }
             Tab(L("Permissions"), systemImage: "hand.raised") { PermissionSettings() }
             Tab(L("About"), systemImage: "info.circle") { AboutView() }
         }
-        .frame(width: 500, height: 440)
+        .frame(width: 580, height: 460)
     }
 }
 

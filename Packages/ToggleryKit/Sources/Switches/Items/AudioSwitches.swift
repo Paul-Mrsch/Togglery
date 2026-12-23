@@ -5,7 +5,7 @@ import ToggleryCore
 final class MuteSwitch: SwitchItem {
     let id: SwitchID
     let kind = SwitchKind.toggle
-    let hasLevel = true
+    var levelTitle: String? { L("Volume") }
     var title: String { direction == .output ? L("Mute Sound") : L("Mute Microphone") }
     var symbol: String { direction == .output ? "speaker.slash" : "mic.slash" }
     var onChange: (@MainActor () -> Void)? { didSet { observe() } }
@@ -33,7 +33,8 @@ final class MuteSwitch: SwitchItem {
         }
         let detail = [device.name, volume.map { Double($0).formatted(.percent.precision(.fractionLength(0))) }]
         return SwitchState(
-            isOn: isMuted(device), detail: detail.compactMap(\.self).joined(separator: " · "), level: volume.map(Double.init)
+            isOn: isMuted(device), detail: detail.compactMap(\.self).joined(separator: " · "), level: volume.map(Double.init),
+            isLevelIdle: isMuted(device)
         )
     }
 

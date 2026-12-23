@@ -14,7 +14,7 @@ public final class SwitchStore {
         public let message: String
     }
 
-    public let items: [any SwitchItem]
+    public private(set) var items: [any SwitchItem]
     public private(set) var states: [SwitchID: SwitchState] = [:]
     public private(set) var busy: Set<SwitchID> = []
     public private(set) var failure: Failure?
@@ -46,12 +46,29 @@ public final class SwitchStore {
         visibleIDs = (saved ?? defaultVisible).filter { known.contains($0) && seen.insert($0).inserted }
         layout = defaults.string(forKey: Key.layout).flatMap(PanelLayout.init) ?? .list
         asksConfirmation = defaults.object(forKey: Key.asksConfirmation) as? Bool ?? true
-        for item in items {
-            let id = item.id
-            item.onChange = { [weak self] in
-                Task { await self?.refresh(id) }
-            }
+        items.forEach(watch)
+    }
+
+    private func watch(_ item: any SwitchItem) {
+        let id = item.id
+        item.onChange = { [weak self] in
+            Task { await self?.refresh(id) }
         }
+    }
+
+    /// Replaces the list of switches. The new ones are added at the end of the panel.
+    public func setItems(_ new: [any SwitchItem]) {
+        let old = Set(items.map(\.id)), kept = Set(new.map(\.id))
+        for item in items where !kept.contains(item.id) {
+            item.onChange = nil
+            states[item.id] = nil
+        }
+        items = new
+        let added = new.filter { !old.contains($0.id) }
+        added.forEach(watch)
+        visibleIDs = visibleIDs.filter(kept.contains) + added.map(\.id)
+        saveVisible()
+        Task { await refresh(added.map(\.id)) }
     }
 
     public func item(_ id: SwitchID) -> (any SwitchItem)? { items.first { $0.id == id } }
@@ -124,6 +141,7 @@ public final class SwitchStore {
         guard busy.insert(item.id).inserted else { return }
         defer { busy.remove(item.id) }
         failure = nil
+        await item.prepare()
         if case .unsupported(let reason) = await item.readState().availability {
             failure = Failure(id: item.id, message: reason)
             return
