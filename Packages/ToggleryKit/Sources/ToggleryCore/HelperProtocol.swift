@@ -2,7 +2,10 @@ import Foundation
 
 /// The only things the administrator helper can do. It takes no path, command or text from the app.
 @objc public protocol HelperProtocol {
-    func setLowPowerMode(_ on: Bool, reply: @escaping @Sendable (Bool) -> Void)
+    /// The raw values of a `PowerMode` and a `PowerSource`.
+    func setPowerMode(_ mode: Int, source: Int, reply: @escaping @Sendable (Bool) -> Void)
+    /// Lasts until it is turned off or until the connection ends, whichever comes first.
+    func setSleepDisabled(_ disabled: Bool, reply: @escaping @Sendable (Bool) -> Void)
 }
 
 public enum HelperInfo {

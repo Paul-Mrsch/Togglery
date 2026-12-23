@@ -27,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
-        if Snapshots.renderIfRequested(store: store) || Diagnostics.printIfRequested() { return }
+        if Snapshots.renderIfRequested(store: store) || Diagnostics.printIfRequested(store: store) { return }
         #endif
         GlobalShortcuts.register(store: store)
         controlCenter?.start()

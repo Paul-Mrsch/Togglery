@@ -125,3 +125,11 @@
 "Welcome to Togglery" = "Bienvenue dans Togglery";
 "Your switches are in the menu bar, behind this icon." = "Vos switches sont dans la barre des menus, derrière cette icône.";
 "Get Started" = "Commencer";
+"Energy Mode" = "Mode d’énergie";
+"Low Power" = "Économie d’énergie";
+"High Power" = "Haute puissance";
+"On battery" = "Sur batterie";
+"On power adapter" = "Sur secteur";
+"Also with the lid closed" = "Même avec le capot fermé";
+"lid closed too" = "même capot fermé";
+"The battery is too low to stay awake with the lid closed." = "La batterie est trop faible pour rester éveillé capot fermé.";

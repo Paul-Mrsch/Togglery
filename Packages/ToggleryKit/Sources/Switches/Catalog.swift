@@ -9,6 +9,7 @@ public enum Catalog {
             ScreenCleanSwitch(), LockKeyboardSwitch(), LockScreenSwitch(), DisplaySleepSwitch(), ScreenResolutionSwitch(),
             HideWindowsSwitch(), HideDockSwitch(), WidgetsSwitch(), StageManagerSwitch(), HiddenFilesSwitch(),
             EjectDisksSwitch(), EmptyPasteboardSwitch(), EmptyTrashSwitch(), XcodeCacheSwitch(), LowPowerSwitch(),
+            EnergyModeSwitch(),
         ]
     }
 

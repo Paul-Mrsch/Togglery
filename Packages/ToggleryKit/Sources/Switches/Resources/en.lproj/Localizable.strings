@@ -125,3 +125,11 @@
 "Welcome to Togglery" = "Welcome to Togglery";
 "Your switches are in the menu bar, behind this icon." = "Your switches are in the menu bar, behind this icon.";
 "Get Started" = "Get Started";
+"Energy Mode" = "Energy Mode";
+"Low Power" = "Low Power";
+"High Power" = "High Power";
+"On battery" = "On battery";
+"On power adapter" = "On power adapter";
+"Also with the lid closed" = "Also with the lid closed";
+"lid closed too" = "lid closed too";
+"The battery is too low to stay awake with the lid closed." = "The battery is too low to stay awake with the lid closed.";

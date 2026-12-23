@@ -11,6 +11,14 @@
 		<key>com.pmareschi.togglery.helper</key>
 		<true/>
 	</dict>
+	<!-- Starts with the Mac and after a crash, to restore normal sleep if it was left off. Exits right after. -->
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
 	<key>AssociatedBundleIdentifiers</key>
 	<array>
 		<string>com.pmareschi.togglery</string>
