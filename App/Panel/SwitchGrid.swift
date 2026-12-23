@@ -4,11 +4,25 @@ import ToggleryCore
 
 struct SwitchGrid: View {
     @Environment(SwitchStore.self) private var store
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .top), count: 3)
+    private let columns = 3
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 6) {
-            ForEach(store.visibleItems, id: \.id) { SwitchTile(item: $0) }
+        let rows = panelRows(store.visibleItems, columns: columns, isWide: \.hasLevel)
+        Grid(horizontalSpacing: 6, verticalSpacing: 6) {
+            ForEach(rows, id: \.first?.id) { row in
+                GridRow {
+                    if row[0].hasLevel {
+                        // Same as in the list, on a tile as wide as the grid.
+                        SwitchRow(item: row[0])
+                            .background(.quaternary.opacity(0.45), in: .rect(cornerRadius: 12))
+                            .gridCellColumns(columns)
+                    } else {
+                        ForEach(row, id: \.id) { SwitchTile(item: $0) }
+                        // Keeps the tiles of a short row as narrow as the others.
+                        ForEach(row.count..<columns, id: \.self) { _ in Color.clear.frame(height: 0) }
+                    }
+                }
+            }
         }
     }
 }

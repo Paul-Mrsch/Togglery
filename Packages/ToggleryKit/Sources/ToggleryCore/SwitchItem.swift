@@ -42,15 +42,18 @@ public struct SwitchState: Equatable, Sendable {
     public var detail: String?
     public var availability: SwitchAvailability
     public var options: [SwitchOption]
+    /// From 0 to 1, for a switch that also has a slider. Nil when it cannot be changed for now.
+    public var level: Double?
 
     public init(
         isOn: Bool = false, detail: String? = nil,
-        availability: SwitchAvailability = .available, options: [SwitchOption] = []
+        availability: SwitchAvailability = .available, options: [SwitchOption] = [], level: Double? = nil
     ) {
         self.isOn = isOn
         self.detail = detail
         self.availability = availability
         self.options = options
+        self.level = level
     }
 }
 
@@ -68,6 +71,8 @@ public protocol SwitchItem: AnyObject {
     var title: String { get }
     var symbol: String { get }
     var kind: SwitchKind { get }
+    /// Whether the panel shows a slider, for `SwitchState.level`.
+    var hasLevel: Bool { get }
     /// Asked before running, for actions that cannot be undone.
     var confirmation: String? { get }
     /// Called by the switch when its state changes outside of a user action.
@@ -78,9 +83,13 @@ public protocol SwitchItem: AnyObject {
     /// `on` is ignored by actions.
     func apply(on: Bool) async throws
     func select(option: String) async throws
+    /// Called many times while the slider moves, so it must be quick.
+    func setLevel(_ level: Double) async throws
 }
 
 extension SwitchItem {
     public var confirmation: String? { nil }
+    public var hasLevel: Bool { false }
     public func select(option: String) async throws {}
+    public func setLevel(_ level: Double) async throws {}
 }

@@ -12,7 +12,7 @@ struct SwitchList: View {
     }
 }
 
-private struct SwitchRow: View {
+struct SwitchRow: View {
     @Environment(SwitchStore.self) private var store
     let item: any SwitchItem
     @State private var isHovered = false
@@ -21,6 +21,20 @@ private struct SwitchRow: View {
     private var isBusy: Bool { store.busy.contains(item.id) }
 
     var body: some View {
+        VStack(spacing: 4) {
+            main
+            if item.hasLevel, let level = state.level { LevelSlider(item: item, level: level) }
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 5)
+        .background(isHovered ? AnyShapeStyle(.quaternary.opacity(0.6)) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 8))
+        .onHover { isHovered = $0 }
+        .disabled(!state.isAvailable)
+        .opacity(state.isAvailable ? 1 : 0.5)
+        .help(state.visibleDetail ?? "")
+    }
+
+    private var main: some View {
         HStack(spacing: 10) {
             SwitchIcon(symbol: item.symbol, isOn: state.isOn, size: 28)
             VStack(alignment: .leading, spacing: 1) {
@@ -33,13 +47,7 @@ private struct SwitchRow: View {
             if !state.options.isEmpty, item.kind != .picker { OptionsMenu(item: item, options: state.options) }
             control
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 5)
-        .background(isHovered ? AnyShapeStyle(.quaternary.opacity(0.6)) : AnyShapeStyle(.clear), in: .rect(cornerRadius: 8))
-        .onHover { isHovered = $0 }
-        .disabled(!state.isAvailable || isBusy)
-        .opacity(state.isAvailable ? 1 : 0.5)
-        .help(state.visibleDetail ?? "")
+        .disabled(isBusy)
     }
 
     @ViewBuilder private var control: some View {
@@ -69,6 +77,29 @@ private struct SwitchRow: View {
     }
 
     private func activate() { Task { await store.activate(item.id) } }
+}
+
+struct LevelSlider: View {
+    @Environment(SwitchStore.self) private var store
+    let item: any SwitchItem
+    let level: Double
+    /// Where the user holds the slider. The real level follows, sometimes rounded by the device.
+    @State private var held: Double?
+
+    var body: some View {
+        Slider(value: Binding(
+            get: { held ?? level },
+            set: { value in
+                held = value
+                Task { await store.setLevel(value, for: item.id) }
+            }
+        ), in: 0...1) { isEditing in
+            if !isEditing { held = nil }
+        }
+        .controlSize(.small)
+        .opacity(store.state(item.id).isOn ? 0.5 : 1)
+        .accessibilityLabel("\(L("Volume")) – \(item.title)")
+    }
 }
 
 struct SwitchIcon: View {

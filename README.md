@@ -6,11 +6,11 @@ Every switch of your Mac in the menu bar: hide the desktop icons, keep the Mac a
 
 ## Switches
 
-Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · Dark Mode · Night Shift · True Tone · Resolution · Keep awake · Screen saver · Display off · Lock screen · Clean screen · Lock keyboard · Do Not Disturb · Headphones · Microphone · Music · Eject disks · Clipboard · Trash · Xcode cache · Low Power Mode · Energy mode
+Desktop icons · Widgets · Stage Manager · Hidden files · Dock · Windows · Dark Mode · Night Shift · True Tone · Resolution · Keep awake · Screen saver · Display off · Lock screen · Clean screen · Lock keyboard · Do Not Disturb · Headphones · Sound and microphone volume · Audio output and input · Music · Eject disks · Clipboard · Trash · Xcode cache · Low Power Mode · Energy mode
 
 As a list or a grid, in the order you choose, each with an optional keyboard shortcut. In English and French.
 
-**Planned:** audio devices and volume, Control Center, Home Assistant.
+**Planned:** Control Center, Home Assistant.
 
 ## Build
 

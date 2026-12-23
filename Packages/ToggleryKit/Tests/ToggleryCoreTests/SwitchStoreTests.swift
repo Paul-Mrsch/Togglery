@@ -15,6 +15,7 @@ private final class FakeSwitch: SwitchItem {
     var availability = SwitchAvailability.available
     var applied: [Bool] = []
     var selected: [String] = []
+    var levels: [Double] = []
 
     init(_ id: String, kind: SwitchKind = .toggle) {
         self.id = SwitchID(id)
@@ -28,6 +29,10 @@ private final class FakeSwitch: SwitchItem {
         isOn = on
     }
     func select(option: String) async throws { selected.append(option) }
+    func setLevel(_ level: Double) async throws {
+        if let error { throw error }
+        levels.append(level)
+    }
 }
 
 @MainActor
@@ -118,5 +123,14 @@ struct SwitchStoreTests {
         a.onChange?()
         for _ in 0..<100 where !store.state(a.id).isOn { try await Task.sleep(for: .milliseconds(5)) }
         #expect(store.state(a.id).isOn)
+    }
+
+    @Test func levelStaysInRangeAndReportsFailures() async {
+        let store = makeStore()
+        for level in [-1, 0.4, 2] { await store.setLevel(level, for: a.id) }
+        #expect(a.levels == [0, 0.4, 1])
+        a.error = SwitchError("unplugged")
+        await store.setLevel(0.5, for: a.id)
+        #expect(store.failure?.message == "unplugged")
     }
 }

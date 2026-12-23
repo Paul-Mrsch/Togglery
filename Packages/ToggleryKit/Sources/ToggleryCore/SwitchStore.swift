@@ -102,6 +102,17 @@ public final class SwitchStore {
         await run(item) { try await item.select(option: option) }
     }
 
+    /// Not held back by `busy`, unlike other actions: every position of the slider counts.
+    public func setLevel(_ level: Double, for id: SwitchID) async {
+        guard let item = item(id) else { return }
+        do {
+            try await item.setLevel(min(1, max(0, level)))
+        } catch {
+            failure = Failure(id: id, message: error.localizedDescription)
+        }
+        await refresh(id)
+    }
+
     public func cancelConfirmation() { pendingConfirmation = nil }
     public func dismissFailure() { failure = nil }
 

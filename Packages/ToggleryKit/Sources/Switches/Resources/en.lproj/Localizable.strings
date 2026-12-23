@@ -40,7 +40,6 @@
 "Open Music or Spotify first." = "Open Music or Spotify first.";
 "Still in use: %@" = "Still in use: %@";
 "No microphone found." = "No microphone found.";
-"This microphone cannot be muted." = "This microphone cannot be muted.";
 "Xcode keeps this cache inside each project." = "Xcode keeps this cache inside each project.";
 "Some items are in use. Quit Xcode and try again." = "Some items are in use. Quit Xcode and try again.";
 
@@ -133,3 +132,12 @@
 "Also with the lid closed" = "Also with the lid closed";
 "lid closed too" = "lid closed too";
 "The battery is too low to stay awake with the lid closed." = "The battery is too low to stay awake with the lid closed.";
+
+/* Audio */
+"Mute Sound" = "Mute Sound";
+"Sound Output" = "Sound Output";
+"Sound Input" = "Sound Input";
+"No audio output found." = "No audio output found.";
+"%@ has its own volume control." = "%@ has its own volume control.";
+"This device is no longer connected." = "This device is no longer connected.";
+"Volume" = "Volume";

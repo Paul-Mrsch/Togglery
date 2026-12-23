@@ -3,9 +3,10 @@
 ## Unreleased
 
 - Menu bar panel as a list or a grid, with custom order and selection.
-- 26 switches, global keyboard shortcuts, open at login, English and French.
+- 29 switches, global keyboard shortcuts, open at login, English and French.
 - Dark Mode by hand, from sunset to sunrise, or at set times.
 - Welcome window and a Permissions tab in the settings.
+- Volume sliders, mute, and choice of the audio output and input, updated live.
 - Administrator helper for the energy modes, set separately for the battery and the power adapter.
 - Keep Awake with the lid closed. Ends when the battery reaches 10%, and normal sleep always comes back.
 - Prototype of the Control Center control.
