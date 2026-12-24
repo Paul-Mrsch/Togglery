@@ -12,7 +12,7 @@ Download the disk image from the [latest release](https://github.com/Paul-Mrsch/
 
 ```bash
 brew tap Paul-Mrsch/togglery https://github.com/Paul-Mrsch/Togglery
-brew install --cask togglery
+brew install --cask paul-mrsch/togglery/togglery
 ```
 
 Once a day, Togglery asks GitHub whether there is a new version. You can turn this off in Settings › About. It collects nothing.
