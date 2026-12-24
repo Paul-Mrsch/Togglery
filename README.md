@@ -27,7 +27,7 @@ As a list or a grid, in the order you choose, each with an optional keyboard sho
 
 ## Build
 
-Requires macOS 26, Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requires macOS 26, Xcode 26.6 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # then enter your Apple team
