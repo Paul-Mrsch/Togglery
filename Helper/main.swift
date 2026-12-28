@@ -76,7 +76,7 @@ final class Listener: NSObject, NSXPCListenerDelegate, Sendable {
 }
 
 let sleepGuard = SleepGuard(
-    marker: URL(filePath: "/var/db/com.pmareschi.togglery.sleep-disabled"),
+    marker: URL(filePath: "/var/db/\(HelperInfo.appIdentifier).sleep-disabled"),
     system: .init(
         isSleepDisabled: { Pmset.read("-g").contains(/SleepDisabled\s+1/) },
         setSleepDisabled: { Pmset.write(["-a", "disablesleep", $0 ? "1" : "0"]) }

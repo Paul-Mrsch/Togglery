@@ -41,7 +41,7 @@ public struct ControlRequest: Codable, Equatable, Sendable {
 /// Folder shared by the app and its sandboxed extension. The app writes the states. The extension writes one file
 /// for each request, which the app deletes once it is carried out.
 public struct ControlLink: Sendable {
-    public static let requestNotification = "com.pmareschi.togglery.control.request"
+    public static let requestNotification = "\(HelperInfo.appIdentifier).control.request"
 
     public struct Pending: Sendable {
         public let request: ControlRequest

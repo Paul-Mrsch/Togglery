@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import ToggleryCore
 
 /// Keeps one access token for each server address, so that a token is never sent to another server.
 protocol TokenStore: Sendable {
@@ -10,7 +11,7 @@ protocol TokenStore: Sendable {
 
 /// The user's Keychain. Nonisolated: macOS may ask the user something, which must not block the app.
 struct KeychainTokens: TokenStore {
-    var service = "com.pmareschi.togglery.home-assistant"
+    var service = "\(HelperInfo.appIdentifier).home-assistant"
 
     private func query(_ address: String) -> [CFString: Any] {
         [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: address]

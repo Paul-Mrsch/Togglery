@@ -9,9 +9,15 @@ import Foundation
 }
 
 public enum HelperInfo {
-    public static let machService = "com.pmareschi.togglery.helper"
-    public static let plistName = "com.pmareschi.togglery.helper.plist"
+    /// TOGGLERY_ID in project.yml. A development build is another app for macOS: with the same identifier but another
+    /// signature, it would take over the permissions, the helper and the login item of the installed app.
+    #if DEBUG
+    public static let appIdentifier = "com.pmareschi.togglery.debug"
+    #else
     public static let appIdentifier = "com.pmareschi.togglery"
+    #endif
+    public static let machService = "\(appIdentifier).helper"
+    public static let plistName = "\(machService).plist"
 
     /// Code signature required on the other side: this identifier, signed by the same Apple team.
     public static func requirement(identifier: String, team: String) -> String {

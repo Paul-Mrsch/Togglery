@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Togglery no longer quits when a Bluetooth device connects or disconnects. It could happen right after login, as if the app had not opened.
+
 ## 0.1.0
 
 First version.

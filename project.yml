@@ -14,13 +14,22 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.1.1"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_HARDENED_RUNTIME: YES
     # On a Mac, an App Group that starts with the team needs no particular profile.
-    TOGGLERY_APP_GROUP: $(DEVELOPMENT_TEAM).com.pmareschi.togglery
+    TOGGLERY_APP_GROUP: $(DEVELOPMENT_TEAM).$(TOGGLERY_ID)
+    TOGGLERY_ID: com.pmareschi.togglery
+    TOGGLERY_NAME: Togglery
     # Public half of the key that signs updates. Without it, the app does not look for updates.
     TOGGLERY_UPDATE_KEY: "BcLROcwytMWGo4WVrIO5p0tjbqHf820MZ9nG2eD9ccc="
+  configs:
+    # Another app for macOS, so that it never takes the permissions of the installed one (see HelperInfo).
+    Debug:
+      TOGGLERY_ID: com.pmareschi.togglery.debug
+      TOGGLERY_NAME: Togglery Dev
+      # It must not replace itself with the published version.
+      TOGGLERY_UPDATE_KEY: ""
 
 packages:
   ToggleryKit:
@@ -38,11 +47,11 @@ targets:
     platform: macOS
     sources:
       - App
-      - path: Helper/com.pmareschi.togglery.helper.plist
-        buildPhase:
-          copyFiles:
-            destination: wrapper
-            subpath: Contents/Library/LaunchDaemons
+    postBuildScripts:
+      - name: Helper Property List
+        script: sed "s/com\.pmareschi\.togglery/$TOGGLERY_ID/g" "$SCRIPT_INPUT_FILE_0" > "$SCRIPT_OUTPUT_FILE_0"
+        inputFiles: [$(SRCROOT)/Helper/com.pmareschi.togglery.helper.plist]
+        outputFiles: [$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchDaemons/$(TOGGLERY_ID).helper.plist]
     dependencies:
       - package: ToggleryKit
         product: Switches
@@ -59,7 +68,7 @@ targets:
     info:
       path: Generated/App-Info.plist
       properties:
-        CFBundleDisplayName: Togglery
+        CFBundleDisplayName: $(TOGGLERY_NAME)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, fr]
@@ -84,7 +93,8 @@ targets:
         com.apple.security.application-groups: [$(TOGGLERY_APP_GROUP)]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery
+        PRODUCT_BUNDLE_IDENTIFIER: $(TOGGLERY_ID)
+        PRODUCT_NAME: $(TOGGLERY_NAME)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       testTargets:
@@ -104,7 +114,7 @@ targets:
     info:
       path: Generated/Controls-Info.plist
       properties:
-        CFBundleDisplayName: Togglery
+        CFBundleDisplayName: $(TOGGLERY_NAME)
         CFBundleLocalizations: [en, fr]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -118,7 +128,7 @@ targets:
         com.apple.security.application-groups: [$(TOGGLERY_APP_GROUP)]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery.controls
+        PRODUCT_BUNDLE_IDENTIFIER: $(TOGGLERY_ID).controls
 
   # Runs as administrator once the user has allowed it.
   ToggleryHelper:
@@ -132,7 +142,7 @@ targets:
         product: ToggleryCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pmareschi.togglery.helper
+        PRODUCT_BUNDLE_IDENTIFIER: $(TOGGLERY_ID).helper
         # Without an embedded Info.plist, a command line tool is signed with its file name instead of its identifier,
         # and the app would refuse to talk to it.
         GENERATE_INFOPLIST_FILE: YES
