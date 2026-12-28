@@ -1,6 +1,6 @@
 cask "togglery" do
-  version "0.1.0"
-  sha256 "37750c50f02e2d703ae9776774be8826a0d79a37b042d1ca62d7e2d00f95e56c"
+  version "0.1.1"
+  sha256 "e8f7348b17285bf825dd00c3c4d767f4aedc32f9db6554f688de6ba8a2fc5d7a"
 
   url "https://github.com/Paul-Mrsch/Togglery/releases/download/v#{version}/Togglery-#{version}.dmg"
   name "Togglery"
