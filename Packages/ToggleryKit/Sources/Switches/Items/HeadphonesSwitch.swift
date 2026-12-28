@@ -93,24 +93,31 @@ final class HeadphonesSwitch: SwitchItem {
 }
 
 /// Tells when a Bluetooth device connects or disconnects, whoever asked for it.
-@MainActor
-private final class ConnectionObserver: NSObject {
+/// Not bound to the main thread: macOS calls the two methods below on a queue of its own, and Swift would stop the app.
+final class ConnectionObserver: NSObject {
     private let handler: @MainActor () -> Void
     private var notification: IOBluetoothUserNotification?
 
-    init(handler: @escaping @MainActor () -> Void) {
+    /// Tests do not register: they call the methods below as macOS does.
+    init(registers: Bool = true, handler: @escaping @MainActor () -> Void) {
         self.handler = handler
         super.init()
+        guard registers else { return }
         notification = IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(connected))
     }
 
     @objc private func connected(_ notification: IOBluetoothUserNotification, device: IOBluetoothDevice) {
         device.register(forDisconnectNotification: self, selector: #selector(disconnected))
-        handler()
+        tell()
     }
 
     @objc private func disconnected(_ notification: IOBluetoothUserNotification, device: IOBluetoothDevice) {
         notification.unregister()
-        handler()
+        tell()
+    }
+
+    private func tell() {
+        let handler = handler
+        Task { @MainActor in handler() }
     }
 }
