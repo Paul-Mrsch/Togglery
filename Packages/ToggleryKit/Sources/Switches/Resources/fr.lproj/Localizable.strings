@@ -99,6 +99,8 @@
 "Turn on Bluetooth first." = "Activez d’abord le Bluetooth.";
 "L %d%%, R %d%%" = "G %d %%, D %d %%";
 "Accessibility" = "Accessibilité";
+"System & App Protection Override" = "Ignorer les protections du système et des apps";
+"In System Settings › Privacy & Security › System & App Protection Override, click +, choose Togglery, then “Override System Protections”." = "Dans Réglages Système › Confidentialité et sécurité › Ignorer les protections du système et des apps, cliquez sur +, choisissez Togglery, puis « Ignorer les protections système ».";
 "Bluetooth" = "Bluetooth";
 "Automation" = "Automatisation";
 "To lock the keyboard." = "Pour verrouiller le clavier.";

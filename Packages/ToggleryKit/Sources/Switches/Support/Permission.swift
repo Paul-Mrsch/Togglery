@@ -12,7 +12,7 @@ public enum Permission: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .accessibility: L("Accessibility")
+        case .accessibility: Self.hasOverridePage ? L("System & App Protection Override") : L("Accessibility")
         case .bluetooth: L("Bluetooth")
         case .automation: L("Automation")
         }
@@ -34,14 +34,23 @@ public enum Permission: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// What to do in System Settings, when its page does not make it obvious.
+    public var steps: String? {
+        guard self == .accessibility, Self.hasOverridePage else { return nil }
+        return L("In System Settings › Privacy & Security › System & App Protection Override, click +, choose Togglery, then “Override System Protections”.")
+    }
+
+    /// macOS 27.3 moved this access out of the Accessibility page, now kept for assistive apps.
+    static var hasOverridePage: Bool { if #available(macOS 27.3, *) { true } else { false } }
+
     var instructions: String {
-        L("Allow Togglery in System Settings › Privacy & Security › %@, then try again.", title)
+        steps ?? L("Allow Togglery in System Settings › Privacy & Security › %@, then try again.", title)
     }
 
     /// Never shows a prompt.
     @MainActor public var status: Status {
         switch self {
-        case .accessibility: AXIsProcessTrusted() ? .granted : .notAsked
+        case .accessibility: AccessibilityAccess.isGranted ? .granted : .notAsked
         case .bluetooth:
             switch CBManager.authorization {
             case .allowedAlways: .granted
@@ -53,12 +62,16 @@ public enum Permission: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    private static let askedKey = "accessibilityAsked"
+
     /// Shows macOS's own prompt. For Bluetooth, waits for the answer.
     @MainActor public func request() async {
         switch self {
         case .accessibility:
-            // The value of kAXTrustedCheckOptionPrompt, a global that Swift 6 considers unsafe.
-            _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+            AccessibilityAccess.showPrompt()
+            // Since macOS 27.3, the prompt does not come back once refused: the button would do nothing.
+            if Self.hasOverridePage, UserDefaults.standard.bool(forKey: Self.askedKey) { openSettings() }
+            UserDefaults.standard.set(true, forKey: Self.askedKey)
         case .bluetooth:
             guard CBManager.authorization == .notDetermined else { return openSettings() }
             let manager = CBCentralManager(delegate: nil, queue: nil, options: [CBCentralManagerOptionShowPowerAlertKey: false])
@@ -70,6 +83,7 @@ public enum Permission: String, CaseIterable, Identifiable, Sendable {
 
     @MainActor public func openSettings() {
         let pane = switch self {
+        // Also opens the new page of macOS 27.3.
         case .accessibility: "Privacy_Accessibility"
         case .bluetooth: "Privacy_Bluetooth"
         case .automation: "Privacy_Automation"

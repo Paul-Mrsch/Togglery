@@ -37,6 +37,7 @@ struct PermissionSettings: View {
             Label {
                 Text(permission.title)
                 Text(permission.reason)
+                if let steps = permission.steps, statuses[permission] != .granted { Text(steps) }
             } icon: {
                 Image(systemName: permission.symbol)
             }

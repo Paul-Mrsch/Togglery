@@ -10,13 +10,13 @@ final class KeyboardLock {
 
     var isActive: Bool { tap != nil }
 
-    /// Returns false without the Accessibility permission.
+    /// Returns false without `Permission.accessibility`.
     func start() -> Bool {
         guard tap == nil else { return true }
         // 14 is NX_SYSDEFINED: brightness, volume and media keys.
         let types: [UInt32] = [CGEventType.keyDown.rawValue, CGEventType.keyUp.rawValue, CGEventType.flagsChanged.rawValue, 14]
         let mask = types.reduce(CGEventMask(0)) { $0 | (1 << CGEventMask($1)) }
-        guard AXIsProcessTrusted(), let tap = CGEvent.tapCreate(
+        guard AccessibilityAccess.isGranted, let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap, eventsOfInterest: mask,
             callback: { _, type, event, context in
                 // macOS turns off a tap that it finds too slow: turn it back on.

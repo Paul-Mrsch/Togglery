@@ -99,6 +99,8 @@
 "Turn on Bluetooth first." = "Turn on Bluetooth first.";
 "L %d%%, R %d%%" = "L %d%%, R %d%%";
 "Accessibility" = "Accessibility";
+"System & App Protection Override" = "System & App Protection Override";
+"In System Settings › Privacy & Security › System & App Protection Override, click +, choose Togglery, then “Override System Protections”." = "In System Settings › Privacy & Security › System & App Protection Override, click +, choose Togglery, then “Override System Protections”.";
 "Bluetooth" = "Bluetooth";
 "Automation" = "Automation";
 "To lock the keyboard." = "To lock the keyboard.";
